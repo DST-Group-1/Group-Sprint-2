@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Compare the three Sprint 2 models on the held-out test set (jobs 07 to 10 on BluePebble).
+"""Compare the Sprint 2 models and the classical baseline on the held-out test set (jobs 07 to 10 on
+BluePebble; the classical baseline by MorganL/classical_score_test.R).
 
 Run from the repo root (Group-Sprint-2) once the test results are committed:
 
@@ -20,6 +21,10 @@ the candidates for all three models. The fingerprint MLP can also rank molecules
 has extra rows with the test molecules added to the candidates (class 3 withheld), and the final
 model of Thomas's own protocol (per molecule, ±10 ppm candidates) has a table of its own.
 
+The classical baseline searches the same reference library (every spectrum of the 100% training
+split) but only among spectra within 20 ppm of the query's precursor mass and with the same adduct,
+so it is compared with the MLP's ±10 ppm setting rather than in the like-for-like table.
+
 Writes LukeD/results/model_comparison_test.csv (every model, candidate setting and group) and
 LukeD/results/model_comparison_test_final_mlp.csv.
 """
@@ -32,7 +37,9 @@ import pandas as pd
 DREAMS = Path("MichaelM/results_bluepebble/dreams_100pct_3epochs_test")
 MS2DS = Path("DavidA/results_bluepebble/100pct_test")
 MLP = Path("ThomasF/results_bluepebble/mlp_test")
+CLASSICAL = Path("MorganL/results/classical_100pct_test")
 CLOSED = "training molecules"
+CLASSICAL_CANDIDATES = "training molecules within 20 ppm, same adduct"
 GROUPS = ["all", "class 1", "class 2", "class 3", "natural-product examples", "molecules with training spectra"]
 METRICS = ["spectrum_top1", "spectrum_top5", "spectrum_top25", "spectrum_mrr25", "spectrum_top1_molecule_averaged",
            "molecule_top1", "molecule_top5", "molecule_top25", "molecule_mrr25"]
@@ -40,11 +47,12 @@ METRICS = ["spectrum_top1", "spectrum_top5", "spectrum_top25", "spectrum_mrr25",
 
 def load(repo):
     tables, spectra, checks = [], {}, {}
-    for model, folder in [("Fine-tuned DreaMS", DREAMS), ("MS2DeepScore", MS2DS)]:
+    for model, folder, candidates in [("Fine-tuned DreaMS", DREAMS, CLOSED), ("MS2DeepScore", MS2DS, CLOSED),
+                                      ("Classical baseline", CLASSICAL, CLASSICAL_CANDIDATES)]:
         if not (repo / folder / "test_metrics_by_group.csv").exists():
             print(f"!! no test results for {model} in {folder}: skipped")
             continue
-        t = pd.read_csv(repo / folder / "test_metrics_by_group.csv").assign(model=model, candidates=CLOSED)
+        t = pd.read_csv(repo / folder / "test_metrics_by_group.csv").assign(model=model, candidates=candidates)
         tables.append(t)
         spectra[model] = set(pd.read_csv(repo / folder / "test_predictions.csv", usecols=["row_id"])["row_id"].astype(int))
         checks[model] = json.loads((repo / folder / "test_metrics.json").read_text())["self_check"]
@@ -91,6 +99,10 @@ def main():
     with pd.option_context("display.width", 220, "display.max_columns", 20, "display.precision", 3):
         print("\nLike for like: candidates are the training split's molecules, for every model")
         print(table[table["candidates"] == CLOSED][show].to_string(index=False))
+        windowed = table[table["candidates"].isin([CLASSICAL_CANDIDATES, "training molecules within ±10 ppm"])]
+        if len(windowed):
+            print("\nMethods that use the precursor mass: classical baseline (20 ppm, same adduct), MLP (±10 ppm)")
+            print(windowed[["candidates", *show]].to_string(index=False))
         mlp_open = table[(table["model"] == "Fingerprint MLP") & (table["candidates"] != CLOSED)]
         if len(mlp_open):
             print("\nFingerprint MLP with other candidate sets (DreaMS and MS2DeepScore cannot use these)")
