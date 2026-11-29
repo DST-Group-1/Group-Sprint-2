@@ -53,7 +53,7 @@ job's validation results; if it cannot, it stops before touching the test set:
 | `09_mlp_test` | every run of job 04 from `$CASMI_WORK/mlp-cache`, including the final and group-split models | job 04's validation MRR (final model) and `val_spectra.parquet` (group-split model) |
 | `10_ms2ds_test` | job 05's reference embeddings in `$OUTPUT_DIR_LARGE/ms2deepscore_100pct` | job 05's `100pct_predictions.csv` |
 
-Then, from the repo root, `python LukeD/compare_models_test.py` puts the three side by side and checks
+Then, from the repo root, `python LukeD/07b-compare_models_test.py` puts the three side by side and checks
 they scored the same test spectra. Read the results by class:
 
 - DreaMS and MS2DeepScore can only answer with a molecule that has training spectra, so class 2 and
