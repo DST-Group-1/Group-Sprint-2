@@ -11,7 +11,7 @@ baseline, each run on 5%, 9% and 100% of the data and scored on a held-out test 
 
 ## Project group
 
-| Member | Folder | Contribution |
+| Member | Evidence Folder | Contribution |
 | --- | --- | --- |
 | Luke Devlin | [`LukeD/`](LukeD) | Data download, exploration, cleaning and the validation/test split; loading and scaling benchmarks of the data pipeline (Polars, joblib, PySpark); the BluePebble HPC pipeline for the 100% runs; the held-out test set; the cross-model comparisons |
 | Thomas Finch | [`ThomasF/`](ThomasF) | Fingerprint MLP, trained from scratch: model, ablations, scaling with data volume and model size, compute needed for 1000× the data |
