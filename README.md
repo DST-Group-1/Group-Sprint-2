@@ -15,7 +15,7 @@ baseline, each run on 5%, 9% and 100% of the data and scored on a held-out test 
 | --- | --- | --- |
 | Luke Devlin | [`LukeD/`](LukeD) | Data download, exploration, cleaning and the validation/test split; loading and scaling benchmarks of the data pipeline (Polars, joblib, PySpark); the BluePebble HPC pipeline for the 100% runs; the held-out test set; the cross-model comparisons |
 | Thomas Finch | [`ThomasF/`](ThomasF) | Fingerprint MLP, trained from scratch: model, ablations, scaling with data volume and model size, compute needed for 1000× the data |
-| Michael McDonagh | [`MichaelM/`](MichaelM) | The shared 5%, 9% and 100% training/validation splits; DreaMS (pretrained transformer), frozen and fine-tuned |
+| Michael McDonagh | [`MichaelM/`](MichaelM) | The shared 5% and 9% training/validation splits; DreaMS (pretrained transformer), frozen and fine-tuned |
 | David Alufi | [`DavidA/`](DavidA) | A 1D CNN from scratch (a dead end, in `DavidA/cnn_outputs/`), then MS2DeepScore (pretrained Siamese network) at 5%, 9% and 100% |
 | Morgan Lee | [`MorganL/`](MorganL) | Classical spectral-matching baseline (cosine similarity, no neural network) |
 
@@ -32,11 +32,11 @@ needed:
 
 | Environment | Used by | Install |
 | --- | --- | --- |
-| main | 01a, 02a, 02b, 05a–05d, 07a, 07b | Python 3.14: `pip install -r requirements.txt torch` (`torch` is not in `requirements.txt`) |
+| main | 01a, 02a, 02b, 05a–05d, 07a, 07b, 07c | Python 3.14: `pip install -r requirements.txt torch` (`torch` is not in `requirements.txt`) |
 | DreaMS | 04a–04c | Python 3.11: `git clone https://github.com/pluskal-lab/DreaMS && pip install -e DreaMS`, then `pip install "torch==2.2.1" scikit-learn pandas pyarrow matplotlib` |
 | MS2DeepScore | 06a–06c | Python 3.12: `pip install "numpy==2.2.6" "matchms==0.30.2" "ms2deepscore==2.5.5" pandas pyarrow matplotlib ipywidgets` |
 
-The classical baseline (03a, 07c) needs R with `arrow`, `dplyr`, `jsonlite` and `rmarkdown`. Where
+The classical baseline (03a, 07d) needs R with `arrow`, `dplyr`, `jsonlite` and `rmarkdown`. Where
 `arrow` will not install, `MorganL/parquet_to_rbin.py` converts the data for base R. A GPU is
 needed for DreaMS and MS2DeepScore, and is optional for the MLP.
 
@@ -99,7 +99,7 @@ reading order. Executed notebooks keep their outputs, so they can be read withou
 | 07d | `Comparison_code/07d-classical_score_test.R` | Luke, Morgan | Morgan's classical search, unchanged, scored on the test set after checking it reproduces his validation results. Usage is in the script's header |
 
 Run 07b and 07c from the repository root, e.g.
-`python report/Supplement/Comparison_code/07b-compare_models_test.py`. They read the result files
+`python report/Supplement/Comparison_code/07c-compare_models_test.py`. They read the result files
 committed in the member folders, so they need neither a GPU nor the data.
 
 Also referred to by the report, in the member folders:
