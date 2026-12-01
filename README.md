@@ -19,11 +19,13 @@ baseline, each run on 5%, 9% and 100% of the data and scored on a held-out test 
 | David Alufi | [`DavidA/`](DavidA) | A 1D CNN from scratch (a dead end, in `DavidA/cnn_outputs/`), then MS2DeepScore (pretrained Siamese network) at 5%, 9% and 100% |
 | Morgan Lee | [`MorganL/`](MorganL) | Classical spectral-matching baseline (cosine similarity, no neural network) |
 
-Each member's folder is their working documentation and may contain dead ends and earlier
+This project has a 20/20/20/20/20 equity split between the five group members.
+
+Each member's evidence folder is their working documentation and may contain dead ends and earlier
 versions. The files to be assessed are in `report/`, and their authors are given in the reading
 order below.
 
-## Reading order
+## Reading order and requirements
 
 ### 1. Preparation
 
