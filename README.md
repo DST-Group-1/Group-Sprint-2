@@ -15,7 +15,7 @@ baseline, each run on 5%, 9% and 100% of the data and scored on a held-out test 
 | --- | --- | --- |
 | Luke Devlin | [`LukeD/`](LukeD) | Data download, exploration, cleaning and the validation/test split; loading and scaling benchmarks of the data pipeline (Polars, joblib, PySpark); the BluePebble HPC pipeline for the 100% runs; the held-out test set; the cross-model comparisons |
 | Thomas Finch | [`ThomasF/`](ThomasF) | Fingerprint MLP, trained from scratch: model, ablations, scaling with data volume and model size, compute needed for 1000× the data |
-| Michael McDonagh | [`MichaelM/`](MichaelM) | The shared 5%, 9% and 100% training/validation splits; DreaMS (pretrained transformer), frozen and fine-tuned |
+| Michael McDonagh | [`MichaelM/`](MichaelM) | The shared 5% and 9% training/validation splits; DreaMS (pretrained transformer), frozen and fine-tuned |
 | David Alufi | [`DavidA/`](DavidA) | A 1D CNN from scratch (a dead end, in `DavidA/cnn_outputs/`), then MS2DeepScore (pretrained Siamese network) at 5%, 9% and 100% |
 | Morgan Lee | [`MorganL/`](MorganL) | Classical spectral-matching baseline (cosine similarity, no neural network) |
 
@@ -32,11 +32,11 @@ needed:
 
 | Environment | Used by | Install |
 | --- | --- | --- |
-| main | 01a, 02a, 02b, 05a–05d, 07a, 07b | Python 3.14: `pip install -r requirements.txt torch` (`torch` is not in `requirements.txt`) |
+| main | 01a, 02a, 02b, 05a–05d, 07a, 07b, 07c | Python 3.14: `pip install -r requirements.txt torch` (`torch` is not in `requirements.txt`) |
 | DreaMS | 04a–04c | Python 3.11: `git clone https://github.com/pluskal-lab/DreaMS && pip install -e DreaMS`, then `pip install "torch==2.2.1" scikit-learn pandas pyarrow matplotlib` |
 | MS2DeepScore | 06a–06c | Python 3.12: `pip install "numpy==2.2.6" "matchms==0.30.2" "ms2deepscore==2.5.5" pandas pyarrow matplotlib ipywidgets` |
 
-The classical baseline (03a, 07c) needs R with `arrow`, `dplyr`, `jsonlite` and `rmarkdown`. Where
+The classical baseline (03a, 07d) needs R with `arrow`, `dplyr`, `jsonlite` and `rmarkdown`. Where
 `arrow` will not install, `MorganL/parquet_to_rbin.py` converts the data for base R. A GPU is
 needed for DreaMS and MS2DeepScore, and is optional for the MLP.
 
@@ -93,12 +93,13 @@ reading order. Executed notebooks keep their outputs, so they can be read withou
 | 06a | `MS2DeepScore_code/06a-ms2deepscore_5pct_executed.ipynb` | David | MS2DeepScore embedding search with the 5% training spectra as the reference library |
 | 06b | `MS2DeepScore_code/06b-ms2deepscore_9pct_executed.ipynb` | David | The same at 9% |
 | 06c | `MS2DeepScore_code/06c-ms2deepscore_100pct_executed.ipynb` | David | The same at 100%, run on BluePebble |
-| 07a | `Comparison_code/07a-compare_models_100pct.py` | Luke | All four methods trained on 100%, compared on the same validation spectra. Writes `LukeD/results/model_comparison_100pct.csv` |
-| 07b | `Comparison_code/07b-compare_models_test.py` | Luke | All four compared on the held-out test set, by test class: the report's final results. Writes `LukeD/results/model_comparison_test.csv` |
-| 07c | `Comparison_code/07c-classical_score_test.R` | Luke, Morgan | Morgan's classical search, unchanged, scored on the test set after checking it reproduces his validation results. Usage is in the script's header |
+| 07a | `Comparison_code/07a-100%_data_split.ipynb` | Luke | Builds the 100% split, keeping the validation set fixed |
+| 07b | `Comparison_code/07b-compare_models_100pct.py` | Luke | All four methods trained on 100%, compared on the same validation spectra. Writes `LukeD/results/model_comparison_100pct.csv` |
+| 07c | `Comparison_code/07c-compare_models_test.py` | Luke | All four compared on the held-out test set, by test class: the report's final results. Writes `LukeD/results/model_comparison_test.csv` |
+| 07d | `Comparison_code/07d-classical_score_test.R` | Luke, Morgan | Morgan's classical search, unchanged, scored on the test set after checking it reproduces his validation results. Usage is in the script's header |
 
-Run 07a and 07b from the repository root, e.g.
-`python report/Supplement/Comparison_code/07b-compare_models_test.py`. They read the result files
+Run 07b and 07c from the repository root, e.g.
+`python report/Supplement/Comparison_code/07c-compare_models_test.py`. They read the result files
 committed in the member folders, so they need neither a GPU nor the data.
 
 Also referred to by the report, in the member folders:
@@ -106,6 +107,5 @@ Also referred to by the report, in the member folders:
 - `LukeD/02-loading-and-scaling.ipynb` (Luke): how loading and cleaning time and memory grow with
   data volume and cores, for one process, Polars threads, joblib and PySpark, with Amdahl's law
   fitted to the speed-ups.
-- `MichaelM/Additional_data_split-bluepebble-100pct.ipynb` (Michael): builds the 100% split.
 - `LukeD/bluepebble/make_test_split.py` (Luke): builds the held-out test set and checks that none
   of it is in any training or validation split.
