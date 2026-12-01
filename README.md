@@ -93,11 +93,12 @@ reading order. Executed notebooks keep their outputs, so they can be read withou
 | 06a | `MS2DeepScore_code/06a-ms2deepscore_5pct_executed.ipynb` | David | MS2DeepScore embedding search with the 5% training spectra as the reference library |
 | 06b | `MS2DeepScore_code/06b-ms2deepscore_9pct_executed.ipynb` | David | The same at 9% |
 | 06c | `MS2DeepScore_code/06c-ms2deepscore_100pct_executed.ipynb` | David | The same at 100%, run on BluePebble |
-| 07a | `Comparison_code/07a-compare_models_100pct.py` | Luke | All four methods trained on 100%, compared on the same validation spectra. Writes `LukeD/results/model_comparison_100pct.csv` |
-| 07b | `Comparison_code/07b-compare_models_test.py` | Luke | All four compared on the held-out test set, by test class: the report's final results. Writes `LukeD/results/model_comparison_test.csv` |
-| 07c | `Comparison_code/07c-classical_score_test.R` | Luke, Morgan | Morgan's classical search, unchanged, scored on the test set after checking it reproduces his validation results. Usage is in the script's header |
+| 07a | `Comparison_code/07a-100%_data_split.ipynb` | Luke | Builds the 100% split, keeping the validation set fixed |
+| 07b | `Comparison_code/07b-compare_models_100pct.py` | Luke | All four methods trained on 100%, compared on the same validation spectra. Writes `LukeD/results/model_comparison_100pct.csv` |
+| 07c | `Comparison_code/07c-compare_models_test.py` | Luke | All four compared on the held-out test set, by test class: the report's final results. Writes `LukeD/results/model_comparison_test.csv` |
+| 07d | `Comparison_code/07d-classical_score_test.R` | Luke, Morgan | Morgan's classical search, unchanged, scored on the test set after checking it reproduces his validation results. Usage is in the script's header |
 
-Run 07a and 07b from the repository root, e.g.
+Run 07b and 07c from the repository root, e.g.
 `python report/Supplement/Comparison_code/07b-compare_models_test.py`. They read the result files
 committed in the member folders, so they need neither a GPU nor the data.
 
@@ -106,6 +107,5 @@ Also referred to by the report, in the member folders:
 - `LukeD/02-loading-and-scaling.ipynb` (Luke): how loading and cleaning time and memory grow with
   data volume and cores, for one process, Polars threads, joblib and PySpark, with Amdahl's law
   fitted to the speed-ups.
-- `MichaelM/Additional_data_split-bluepebble-100pct.ipynb` (Michael): builds the 100% split.
 - `LukeD/bluepebble/make_test_split.py` (Luke): builds the held-out test set and checks that none
   of it is in any training or validation split.
